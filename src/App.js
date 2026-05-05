@@ -1,23 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Sidebar from "./components/Sidebar";
+import Player from "./components/Player";
+import songs from "./data/songs";
+import { useState } from "react";
+import "./styles/main.css";
 
 function App() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+
+      <Sidebar />
+
+      <div className="main">
+        <Routes>
+          <Route path="/" element={<Home 
+            setCurrentIndex={setCurrentIndex} 
+            currentIndex={currentIndex}
+          />} />
+          <Route path="/search" element={<Home setCurrentIndex={setCurrentIndex} />} />
+        </Routes>
+      </div>
+
+      <Player 
+        songs={songs}
+        currentIndex={currentIndex}
+        setCurrentIndex={setCurrentIndex}
+      />
+
     </div>
   );
 }
