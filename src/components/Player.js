@@ -29,11 +29,11 @@ function Player({ songs, currentIndex, setCurrentIndex }) {
 
   // 🔁 LOAD SAVED SONG INDEX
   useEffect(() => {
-    const savedIndex = localStorage.getItem("songIndex");
-    if (savedIndex !== null) {
-      setCurrentIndex(Number(savedIndex));
-    }
-  }, []);
+  const savedIndex = localStorage.getItem("songIndex");
+  if (savedIndex !== null) {
+    setCurrentIndex(Number(savedIndex));
+  }
+}, [setCurrentIndex]);
 
   // 🎧 AUTO PLAY WHEN SONG CHANGES
   useEffect(() => {
@@ -42,7 +42,6 @@ function Player({ songs, currentIndex, setCurrentIndex }) {
       try {
         let startTime = 0;
 
-        // ✅ Only restore time on first load
         if (isFirstLoad) {
           const savedTime = localStorage.getItem(`time_${currentIndex}`);
           startTime = savedTime ? Number(savedTime) : 0;
@@ -51,7 +50,6 @@ function Player({ songs, currentIndex, setCurrentIndex }) {
         audioRef.current.currentTime = startTime;
         audioRef.current.volume = volume;
 
-        // ❌ No autoplay on first load
         if (!isFirstLoad) {
           await audioRef.current.play();
         }
@@ -66,7 +64,7 @@ function Player({ songs, currentIndex, setCurrentIndex }) {
 
   setIsFirstLoad(false);
 
-}, [currentIndex, currentSong]);
+}, [currentIndex, currentSong, isFirstLoad, volume]);
 
   // ⏱ UPDATE TIME
   const handleTimeUpdate = () => {
