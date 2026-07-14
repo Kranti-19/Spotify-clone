@@ -33,7 +33,7 @@ A modern Spotify-inspired music player built using React.js.
 ## 📸 Screenshots
 
 ### Home Page
-![Home](./public/screenshots/home.png)
+![Home](./public/Screenshots/home.png)
 
 ---
 
